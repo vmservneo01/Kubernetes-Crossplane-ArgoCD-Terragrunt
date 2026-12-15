@@ -1,0 +1,7 @@
+.terraform
+.terraform.lock.hcl
+.terragrunt-cache
+.git
+tf.env.copy.example
+terraform.tfstate
+terraform.tfstate.backup

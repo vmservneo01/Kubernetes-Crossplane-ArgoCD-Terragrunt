@@ -1,0 +1,22 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: root-app
+  namespace: argo-cd
+spec:
+  project: default
+  source:
+    repoURL: "https://github.com/vmservneo01/argocd.git"
+    path: HelmChart-root-apps/HelmChart-apps 
+    targetRevision: HEAD
+    helm:
+      parameters:
+        - name: targetClusterUrl
+          value: "$argo_cluster"
+  destination:
+    server: "https://kubernetes.default.svc"
+    namespace: default
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

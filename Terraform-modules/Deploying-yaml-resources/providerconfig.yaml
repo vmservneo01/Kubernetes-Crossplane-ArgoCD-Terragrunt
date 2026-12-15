@@ -1,0 +1,13 @@
+apiVersion: yandex-cloud.jet.crossplane.io/v1beta1
+kind: ProviderConfig
+metadata:
+  name: default
+spec:
+  credentials:
+    cloudId: 
+    folderId: 
+    source: Secret
+    secretRef:
+      name: yc-creds
+      namespace: crossplane
+      key: credentials
